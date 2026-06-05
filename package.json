@@ -1,0 +1,22 @@
+{
+  "name": "ess-react-platform",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.0.0",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "electron",
+      "electron-winstaller",
+      "esbuild"
+    ]
+  },
+  "scripts": {
+    "dev:desktop": "corepack pnpm --filter @shared/contracts build && corepack pnpm --filter @shared/sdk build && corepack pnpm --filter @shared/ui build && corepack pnpm --filter @shared/hmi build && corepack pnpm --filter @app/desktop dev",
+    "dev:server": "corepack pnpm --filter @shared/contracts build && corepack pnpm --filter @app/server dev",
+    "dev:web": "corepack pnpm --filter @shared/contracts build && corepack pnpm --filter @shared/sdk build && corepack pnpm --filter @shared/ui build && corepack pnpm --filter @shared/hmi build && corepack pnpm --filter @app/web dev",
+    "dist:desktop": "corepack pnpm --filter @shared/contracts build && corepack pnpm --filter @shared/sdk build && corepack pnpm --filter @shared/ui build && corepack pnpm --filter @shared/hmi build && corepack pnpm --filter @app/desktop dist",
+    "build": "corepack pnpm -r build",
+    "typecheck": "corepack pnpm -r typecheck",
+    "lint": "corepack pnpm -r lint"
+  }
+}

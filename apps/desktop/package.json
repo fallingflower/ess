@@ -1,0 +1,64 @@
+{
+  "name": "@app/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Unified ESS HMI desktop shell built with Electron and React.",
+  "author": "OpenAI Codex",
+  "type": "module",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "concurrently -k \"vite\" \"tsc -p tsconfig.electron.json --watch\" \"wait-on tcp:5273 file:dist-electron/main.js && electron .\"",
+    "build": "tsc -p tsconfig.electron.json && vite build",
+    "dist": "corepack pnpm build && electron-builder",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.electron.json",
+    "lint": "echo lint pending"
+  },
+  "dependencies": {
+    "@ant-design/icons": "^6.0.0",
+    "@shared/contracts": "workspace:*",
+    "@shared/hmi": "workspace:*",
+    "@shared/sdk": "workspace:*",
+    "@shared/ui": "workspace:*",
+    "antd": "^5.27.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.30",
+    "@types/react": "^19.1.6",
+    "@types/react-dom": "^19.1.5",
+    "@vitejs/plugin-react": "^4.5.1",
+    "concurrently": "^9.1.2",
+    "electron": "^36.3.1",
+    "electron-builder": "^26.0.12",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "wait-on": "^8.0.3"
+  },
+  "build": {
+    "appId": "com.company.unifiedhmi",
+    "productName": "Unified HMI Platform",
+    "afterPack": "./scripts/after-pack.cjs",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist-renderer/**/*",
+      "dist-electron/**/*",
+      "package.json"
+    ],
+    "win": {
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}

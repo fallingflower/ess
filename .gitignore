@@ -1,0 +1,35 @@
+﻿node_modules/
+
+# Build outputs
+apps/desktop/dist-electron/
+apps/desktop/dist-renderer/
+apps/desktop/release/
+apps/desktop/release-slim/
+apps/web/dist/
+apps/server/dist/
+dist/
+build/
+coverage/
+.vite/
+.turbo/
+*.tsbuildinfo
+
+# Rust / Tauri
+.tauri/
+target/
+apps/desktop/src-tauri/target/
+
+# Logs
+*.log
+.codex-logs/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# IDE / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
