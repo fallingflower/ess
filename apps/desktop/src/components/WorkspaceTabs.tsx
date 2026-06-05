@@ -1,4 +1,4 @@
-import { ExportOutlined, ThunderboltOutlined } from "@ant-design/icons";
+﻿import { ExportOutlined, ThunderboltOutlined } from "@ant-design/icons";
 import { Tag } from "antd";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { WorkspaceSession } from "@shared/contracts";
@@ -89,9 +89,7 @@ export function WorkspaceTabs({
           >
             <button
               type="button"
-              className={`workspace-tab-button ${
-                session.sessionId === activeSession?.sessionId ? "active" : ""
-              }`}
+              className={`workspace-tab-button ${session.sessionId === activeSession?.sessionId ? "active" : ""}`}
               onClick={() => onChange(session.sessionId)}
             >
               <span>{session.title}</span>
@@ -141,29 +139,17 @@ export function WorkspaceTabs({
               <strong>
                 {activeSession.status === "connected" ? text.running : getSessionStatusLabel(activeSession.status, locale)}
               </strong>
-              <p>
-                {locale === "zh"
-                  ? "连接由桌面主进程统一维护，主窗口与独立窗口共享同一设备会话。"
-                  : "The desktop host maintains one device session that is shared by the main and detached windows."}
-              </p>
+              <p>{text.sharedSessionHint}</p>
             </div>
             <div className="workspace-metric-card">
               <span>{text.windowMode}</span>
               <strong>{activeSession.detached ? text.detachedWindow : text.mainWindow}</strong>
-              <p>
-                {locale === "zh"
-                  ? "支持从标签页拆分独立窗口，避免重复登录和重复连接设备。"
-                  : "Detach any tab into a standalone window without reconnecting or signing in again."}
-              </p>
+              <p>{text.detachWindowHint}</p>
             </div>
             <div className="workspace-metric-card">
               <span>{text.sessionTime}</span>
               <strong>{activeSession.updatedAt}</strong>
-              <p>
-                {locale === "zh"
-                  ? "这里承载当前上位机业务区，后续可继续挂接 LocalEMS、BMS、PCS 等模块页面。"
-                  : "This area hosts the active workstation and can be extended with LocalEMS, BMS, PCS, and more."}
-              </p>
+              <p>{text.workspaceExtensionHint}</p>
             </div>
           </div>
         </div>

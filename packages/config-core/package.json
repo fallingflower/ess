@@ -1,0 +1,23 @@
+{
+  "name": "@shared/config-core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "node ../../scripts/run-tsc.mjs -p tsconfig.json",
+    "typecheck": "node ../../scripts/run-tsc.mjs --noEmit -p tsconfig.json",
+    "lint": "echo lint pending"
+  },
+  "dependencies": {
+    "@shared/contracts": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  }
+}

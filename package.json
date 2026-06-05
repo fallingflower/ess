@@ -11,12 +11,25 @@
     ]
   },
   "scripts": {
-    "dev:desktop": "corepack pnpm --filter @shared/contracts build && corepack pnpm --filter @shared/sdk build && corepack pnpm --filter @shared/ui build && corepack pnpm --filter @shared/hmi build && corepack pnpm --filter @app/desktop dev",
-    "dev:server": "corepack pnpm --filter @shared/contracts build && corepack pnpm --filter @app/server dev",
-    "dev:web": "corepack pnpm --filter @shared/contracts build && corepack pnpm --filter @shared/sdk build && corepack pnpm --filter @shared/ui build && corepack pnpm --filter @shared/hmi build && corepack pnpm --filter @app/web dev",
-    "dist:desktop": "corepack pnpm --filter @shared/contracts build && corepack pnpm --filter @shared/sdk build && corepack pnpm --filter @shared/ui build && corepack pnpm --filter @shared/hmi build && corepack pnpm --filter @app/desktop dist",
-    "build": "corepack pnpm -r build",
-    "typecheck": "corepack pnpm -r typecheck",
-    "lint": "corepack pnpm -r lint"
+    "clean": "node ./scripts/clean.mjs all",
+    "build:foundation": "node ./scripts/run-group.mjs foundation build",
+    "build:server-foundation": "node ./scripts/run-group.mjs server-foundation build",
+    "dev:desktop": "node ./scripts/run-group.mjs foundation build && npm --prefix apps/desktop run dev",
+    "dev:server": "node ./scripts/run-group.mjs server-foundation build && npm --prefix apps/server run dev",
+    "dev:web": "node ./scripts/run-group.mjs foundation build && npm --prefix apps/web run dev",
+    "dev:agent": "node ./scripts/run-group.mjs server-foundation build && npm --prefix apps/agent run dev",
+    "build:desktop": "node ./scripts/run-group.mjs foundation build && npm --prefix apps/desktop run build",
+    "build:web": "node ./scripts/run-group.mjs foundation build && npm --prefix apps/web run build",
+    "build:server": "node ./scripts/run-group.mjs server-foundation build && npm --prefix apps/server run build",
+    "build:agent": "node ./scripts/run-group.mjs server-foundation build && npm --prefix apps/agent run build",
+    "dist:desktop:dir": "node ./scripts/run-group.mjs foundation build && npm --prefix apps/desktop run dist:dir",
+    "dist:desktop:win": "node ./scripts/run-group.mjs foundation build && npm --prefix apps/desktop run dist:win",
+    "dist:desktop:portable": "node ./scripts/run-group.mjs foundation build && npm --prefix apps/desktop run dist:portable",
+    "dist:desktop": "npm run dist:desktop:win",
+    "analyze:desktop": "npm --prefix apps/desktop run analyze",
+    "check": "npm run lint && npm run typecheck",
+    "build": "node ./scripts/run-group.mjs foundation build && node ./scripts/run-group.mjs server-foundation build && npm --prefix apps/server run build && npm --prefix apps/web run build && npm --prefix apps/desktop run build && npm --prefix apps/agent run build",
+    "typecheck": "node ./scripts/run-group.mjs all typecheck",
+    "lint": "node ./scripts/run-group.mjs all lint"
   }
 }

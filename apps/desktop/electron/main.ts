@@ -1,8 +1,13 @@
 import { app, BrowserWindow, ipcMain, Menu } from "electron";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import type { DeviceDiscoveryRequest, ManualConnectPayload, WorkspaceSession } from "@shared/contracts";
-import { entryRecords, platformSummary } from "@shared/contracts";
+import type {
+  DeviceDiscoveryRequest,
+  EntryRecord,
+  ManualConnectPayload,
+  PlatformSummary,
+  WorkspaceSession
+} from "./contracts.js";
 import { ConnectionManager } from "./services/connection-manager.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -11,6 +16,58 @@ const isDev = !app.isPackaged;
 type WindowContext =
   | { mode: "main" }
   | { mode: "standalone"; sessionId: string };
+
+const platformSummary: PlatformSummary = {
+  desktop: "Electron shell + React renderer + secure preload IPC",
+  server: "Node.js services for identity, sites, releases and cloud management",
+  contracts: "Shared TypeScript contracts for desktop, web, server and agent",
+  agent: "Reserved for protocol adapters, telemetry collection, offline cache and diagnostics"
+};
+
+const entryRecords: EntryRecord[] = [
+  {
+    key: "portal",
+    label: "Cloud Portal",
+    description: "Project and site portal after login",
+    status: "ready",
+    target: "/portal"
+  },
+  {
+    key: "site-hub",
+    label: "Project / Site Hub",
+    description: "Unified project, site and device entry",
+    status: "ready",
+    target: "/sites"
+  },
+  {
+    key: "localems",
+    label: "LocalEMS",
+    description: "Phase-one core business module",
+    status: "ready",
+    target: "/localems"
+  },
+  {
+    key: "pcs",
+    label: "PCS",
+    description: "Reserved entry",
+    status: "planned",
+    target: "/pcs"
+  },
+  {
+    key: "bms",
+    label: "BMS",
+    description: "Reserved entry",
+    status: "planned",
+    target: "/bms"
+  },
+  {
+    key: "cloud-console",
+    label: "Cloud Console",
+    description: "Cloud administration and permission center",
+    status: "ready",
+    target: "/cloud"
+  }
+];
 
 let mainWindow: BrowserWindow | null = null;
 const detachedWindows = new Map<string, BrowserWindow>();
@@ -116,7 +173,7 @@ function showWorkspaceContextMenu(
   connectionManager.ensureSession(session);
   const menu = Menu.buildFromTemplate([
     {
-      label: "新窗口打开",
+      label: "Open in New Window",
       click: () => {
         openStandaloneWindowBySession(session);
       }

@@ -12,6 +12,7 @@
   "dependencies": {
     "@shared/contracts": "workspace:*",
     "@shared/hmi": "workspace:*",
+    "@shared/module-catalog": "workspace:*",
     "@shared/sdk": "workspace:*",
     "@shared/ui": "workspace:*",
     "react": "^19.1.0",

@@ -10,7 +10,7 @@ import type {
   RecentConnectionRecord,
   TransportType,
   WorkspaceSession
-} from "@shared/contracts";
+} from "../contracts.js";
 import {
   expandCidr,
   getDefaultDiscoveryRange,
@@ -39,26 +39,26 @@ const baseDeviceCards: Omit<DeviceModuleCard, "connectionState" | "targetName">[
   {
     id: "localems",
     title: "LocalEMS",
-    subtitle: "本地能源管理系统",
-    description: "站级总览、状态监控、参数配置与调试运维入口。",
+    subtitle: "Local energy management",
+    description: "Local monitoring, parameter access, control and commissioning entry.",
     accent: "blue",
-    tags: ["监控", "配置", "调试"]
+    tags: ["Monitor", "Configure", "Debug"]
   },
   {
     id: "bms",
     title: "BMS",
-    subtitle: "电池管理系统",
-    description: "簇级状态、保护策略、诊断链路与接入能力管理。",
+    subtitle: "Battery management",
+    description: "Battery status, protection strategy, diagnostics and channel access.",
     accent: "green",
-    tags: ["状态", "保护", "诊断"]
+    tags: ["Status", "Protection", "Diagnostics"]
   },
   {
     id: "pcs",
     title: "PCS",
-    subtitle: "变流器系统",
-    description: "功率控制、运行模式、并机联动与调试通道管理。",
+    subtitle: "Power conversion",
+    description: "Power control, operating modes, parallel coordination and commissioning access.",
     accent: "gold",
-    tags: ["功率", "模式", "联动"]
+    tags: ["Power", "Modes", "Coordination"]
   }
 ];
 

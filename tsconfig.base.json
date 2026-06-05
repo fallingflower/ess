@@ -12,9 +12,21 @@
     "baseUrl": ".",
     "paths": {
       "@shared/contracts": ["packages/contracts/src"],
+      "@shared/device-core": ["packages/device-core/src"],
+      "@shared/config-core": ["packages/config-core/src"],
+      "@shared/protocol-core": ["packages/protocol-core/src"],
+      "@shared/workspace-core": ["packages/workspace-core/src"],
+      "@shared/auth-core": ["packages/auth-core/src"],
+      "@shared/ai-core": ["packages/ai-core/src"],
+      "@shared/module-catalog": ["packages/module-catalog/src"],
+      "@shared/provider-registry": ["packages/provider-registry/src"],
       "@shared/sdk": ["packages/sdk/src"],
       "@shared/ui": ["packages/ui/src"],
-      "@shared/hmi": ["packages/hmi/src"]
+      "@shared/ui-business": ["packages/ui-business/src"],
+      "@shared/hmi": ["packages/hmi/src"],
+      "@module/localems": ["modules/localems/src"],
+      "@module/bms": ["modules/bms/src"],
+      "@module/pcs": ["modules/pcs/src"]
     }
   }
 }

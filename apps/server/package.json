@@ -12,6 +12,7 @@
   "dependencies": {
     "@fastify/cors": "^11.1.0",
     "@shared/contracts": "workspace:*",
+    "@shared/module-catalog": "workspace:*",
     "fastify": "^5.3.3",
     "zod": "^3.24.4"
   },

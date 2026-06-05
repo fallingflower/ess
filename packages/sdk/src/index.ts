@@ -1,3 +1,5 @@
+/// <reference path="./globals.d.ts" />
+
 import type {
   DeviceConnectResult,
   DeviceDisconnectResult,

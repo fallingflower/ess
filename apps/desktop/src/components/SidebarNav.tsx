@@ -1,7 +1,7 @@
-import { MenuFoldOutlined, MenuUnfoldOutlined } from "@ant-design/icons";
+﻿import { MenuFoldOutlined, MenuUnfoldOutlined } from "@ant-design/icons";
 import { Button, Menu } from "antd";
 import type { NavKey, UiLocale } from "../model";
-import { createMenuItems } from "../model";
+import { createMenuItems, getDesktopText } from "../model";
 
 export function SidebarNav({
   collapsed,
@@ -16,6 +16,8 @@ export function SidebarNav({
   onToggle: () => void;
   onChange: (key: NavKey) => void;
 }) {
+  const text = getDesktopText(locale);
+
   return (
     <aside className={`desktop-sidebar ${collapsed ? "collapsed" : "expanded"}`}>
       <Menu
@@ -34,7 +36,7 @@ export function SidebarNav({
           shape="circle"
           icon={collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
           onClick={onToggle}
-          aria-label={locale === "zh" ? "展开或收起菜单" : "Toggle sidebar"}
+          aria-label={text.toggleSidebar}
         />
       </div>
     </aside>

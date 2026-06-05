@@ -1,0 +1,21 @@
+{
+  "name": "@app/agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch --import tsx src/index.ts",
+    "build": "node ../../scripts/run-tsc.mjs -p tsconfig.json",
+    "typecheck": "node ../../scripts/run-tsc.mjs --noEmit -p tsconfig.json",
+    "lint": "echo lint pending"
+  },
+  "dependencies": {
+    "@shared/module-catalog": "workspace:*",
+    "@shared/protocol-core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.30",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3"
+  }
+}

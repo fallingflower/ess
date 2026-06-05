@@ -1,7 +1,7 @@
 import net from "node:net";
 import os from "node:os";
 import tls from "node:tls";
-import type { DeviceTypeId, TransportType } from "@shared/contracts";
+import type { DeviceTypeId, TransportType } from "../contracts.js";
 
 export type LiveSocket = net.Socket | tls.TLSSocket;
 

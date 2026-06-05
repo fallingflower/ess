@@ -8,29 +8,63 @@ importers:
 
   .: {}
 
+  apps/agent:
+    dependencies:
+      '@shared/module-catalog':
+        specifier: workspace:*
+        version: link:../../packages/module-catalog
+      '@shared/protocol-core':
+        specifier: workspace:*
+        version: link:../../packages/protocol-core
+    devDependencies:
+      '@types/node':
+        specifier: ^22.15.30
+        version: 22.19.19
+      tsx:
+        specifier: ^4.19.4
+        version: 4.22.3
+      typescript:
+        specifier: ^5.8.3
+        version: 5.9.3
+
   apps/desktop:
     dependencies:
       '@ant-design/icons':
         specifier: ^6.0.0
         version: 6.2.5(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
+      '@module/bms':
+        specifier: workspace:*
+        version: link:../../modules/bms
+      '@module/localems':
+        specifier: workspace:*
+        version: link:../../modules/localems
+      '@module/pcs':
+        specifier: workspace:*
+        version: link:../../modules/pcs
       '@shared/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
+      '@shared/device-core':
+        specifier: workspace:*
+        version: link:../../packages/device-core
       '@shared/hmi':
         specifier: workspace:*
         version: link:../../packages/hmi
+      '@shared/module-catalog':
+        specifier: workspace:*
+        version: link:../../packages/module-catalog
       '@shared/sdk':
         specifier: workspace:*
         version: link:../../packages/sdk
       '@shared/ui':
         specifier: workspace:*
         version: link:../../packages/ui
+      '@shared/workspace-core':
+        specifier: workspace:*
+        version: link:../../packages/workspace-core
       antd:
         specifier: ^5.27.0
         version: 5.29.3(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      electron:
-        specifier: ^36.3.1
-        version: 36.9.5
       react:
         specifier: ^19.1.0
         version: 19.2.6
@@ -53,6 +87,9 @@ importers:
       concurrently:
         specifier: ^9.1.2
         version: 9.2.1
+      electron:
+        specifier: ^36.3.1
+        version: 36.9.5
       electron-builder:
         specifier: ^26.0.12
         version: 26.8.1(electron-builder-squirrel-windows@26.8.1)
@@ -74,6 +111,9 @@ importers:
       '@shared/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
+      '@shared/module-catalog':
+        specifier: workspace:*
+        version: link:../../packages/module-catalog
       fastify:
         specifier: ^5.3.3
         version: 5.8.5
@@ -99,6 +139,9 @@ importers:
       '@shared/hmi':
         specifier: workspace:*
         version: link:../../packages/hmi
+      '@shared/module-catalog':
+        specifier: workspace:*
+        version: link:../../packages/module-catalog
       '@shared/sdk':
         specifier: workspace:*
         version: link:../../packages/sdk
@@ -128,11 +171,95 @@ importers:
         specifier: ^6.3.5
         version: 6.4.2(@types/node@22.19.19)(jiti@2.7.0)(tsx@4.22.3)
 
+  modules/bms:
+    dependencies:
+      '@shared/config-core':
+        specifier: workspace:*
+        version: link:../../packages/config-core
+      '@shared/device-core':
+        specifier: workspace:*
+        version: link:../../packages/device-core
+      '@shared/protocol-core':
+        specifier: workspace:*
+        version: link:../../packages/protocol-core
+    devDependencies:
+      typescript:
+        specifier: ^5.8.3
+        version: 5.9.3
+
+  modules/localems:
+    dependencies:
+      '@shared/config-core':
+        specifier: workspace:*
+        version: link:../../packages/config-core
+      '@shared/device-core':
+        specifier: workspace:*
+        version: link:../../packages/device-core
+      '@shared/protocol-core':
+        specifier: workspace:*
+        version: link:../../packages/protocol-core
+    devDependencies:
+      typescript:
+        specifier: ^5.8.3
+        version: 5.9.3
+
+  modules/pcs:
+    dependencies:
+      '@shared/config-core':
+        specifier: workspace:*
+        version: link:../../packages/config-core
+      '@shared/device-core':
+        specifier: workspace:*
+        version: link:../../packages/device-core
+      '@shared/protocol-core':
+        specifier: workspace:*
+        version: link:../../packages/protocol-core
+    devDependencies:
+      typescript:
+        specifier: ^5.8.3
+        version: 5.9.3
+
+  packages/ai-core:
+    devDependencies:
+      typescript:
+        specifier: ^5.8.3
+        version: 5.9.3
+
+  packages/auth-core:
+    dependencies:
+      '@shared/contracts':
+        specifier: workspace:*
+        version: link:../contracts
+    devDependencies:
+      typescript:
+        specifier: ^5.8.3
+        version: 5.9.3
+
+  packages/config-core:
+    dependencies:
+      '@shared/contracts':
+        specifier: workspace:*
+        version: link:../contracts
+    devDependencies:
+      typescript:
+        specifier: ^5.8.3
+        version: 5.9.3
+
   packages/contracts:
     dependencies:
       zod:
         specifier: ^3.24.4
         version: 3.25.76
+    devDependencies:
+      typescript:
+        specifier: ^5.8.3
+        version: 5.9.3
+
+  packages/device-core:
+    dependencies:
+      '@shared/contracts':
+        specifier: workspace:*
+        version: link:../contracts
     devDependencies:
       typescript:
         specifier: ^5.8.3
@@ -160,6 +287,45 @@ importers:
         specifier: ^5.8.3
         version: 5.9.3
 
+  packages/module-catalog:
+    dependencies:
+      '@module/bms':
+        specifier: workspace:*
+        version: link:../../modules/bms
+      '@module/localems':
+        specifier: workspace:*
+        version: link:../../modules/localems
+      '@module/pcs':
+        specifier: workspace:*
+        version: link:../../modules/pcs
+      '@shared/workspace-core':
+        specifier: workspace:*
+        version: link:../workspace-core
+    devDependencies:
+      typescript:
+        specifier: ^5.8.3
+        version: 5.9.3
+
+  packages/protocol-core:
+    dependencies:
+      '@shared/contracts':
+        specifier: workspace:*
+        version: link:../contracts
+    devDependencies:
+      typescript:
+        specifier: ^5.8.3
+        version: 5.9.3
+
+  packages/provider-registry:
+    dependencies:
+      '@shared/ai-core':
+        specifier: workspace:*
+        version: link:../ai-core
+    devDependencies:
+      typescript:
+        specifier: ^5.8.3
+        version: 5.9.3
+
   packages/sdk:
     dependencies:
       '@shared/contracts':
@@ -179,6 +345,32 @@ importers:
       '@types/react':
         specifier: ^19.1.6
         version: 19.2.15
+      typescript:
+        specifier: ^5.8.3
+        version: 5.9.3
+
+  packages/ui-business:
+    dependencies:
+      '@shared/contracts':
+        specifier: workspace:*
+        version: link:../contracts
+      '@shared/ui':
+        specifier: workspace:*
+        version: link:../ui
+    devDependencies:
+      typescript:
+        specifier: ^5.8.3
+        version: 5.9.3
+
+  packages/workspace-core:
+    dependencies:
+      '@shared/contracts':
+        specifier: workspace:*
+        version: link:../contracts
+      '@shared/device-core':
+        specifier: workspace:*
+        version: link:../device-core
+    devDependencies:
       typescript:
         specifier: ^5.8.3
         version: 5.9.3

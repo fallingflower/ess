@@ -1,0 +1,38 @@
+appId: com.company.unifiedhmi
+productName: Unified HMI Platform
+afterPack: ./scripts/after-pack.cjs
+directories:
+  output: release
+files:
+  - dist-renderer/**/*
+  - dist-electron/**/*
+  - package.json
+  - '!**/*.map'
+  - '!**/*.md'
+  - '!**/*.markdown'
+  - '!**/src/**'
+  - '!**/electron/**'
+  - '!**/scripts/**'
+  - '!**/tests/**'
+  - '!**/coverage/**'
+  - '!**/.codex-logs/**'
+  - '!**/release{,/**}'
+  - '!**/release-slim{,/**}'
+artifactName: ${productName}-${version}-${arch}.${ext}
+asar: true
+npmRebuild: false
+asarUnpack:
+  - '**/*.node'
+extraMetadata:
+  main: dist-electron/main.js
+win:
+  signAndEditExecutable: false
+  target:
+    - target: nsis
+      arch:
+        - x64
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+portable:
+  artifactName: ${productName}-${version}-${arch}-portable.${ext}
